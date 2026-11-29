@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { getSetting } from './db'
 import Home from './pages/Home'
 import Library from './pages/Library'
+import ModuleView from './pages/ModuleView'
 import Review from './pages/Review'
 import Flashcards from './pages/Flashcards'
 import Dashboard from './pages/Dashboard'
@@ -41,6 +42,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/library" element={<Library />} />
+          <Route path="/library/:id" element={<ModuleView />} />
           <Route path="/review" element={<Review />} />
           <Route path="/flashcards" element={<Flashcards />} />
           <Route path="/dashboard" element={<Dashboard />} />

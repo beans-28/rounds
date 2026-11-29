@@ -37,21 +37,21 @@ Nursing-focused, but covers **all nursing exams** (quizzes, prelims/midterms/fin
 
 ## Phase 1: Module library and situational case mode
 **Module library**
-- [ ] Upload PDF (`pdf.js`), Word `.docx` (`mammoth`), PowerPoint `.pptx` (`JSZip`), and `.txt`
-- [ ] Extract and store the text, split into sections or chunks
-- [ ] Detect scanned PDFs and offer OCR (`tesseract.js`), slow but works offline
-- [ ] Organize by subject with nursing presets: Fundamentals, Pharma, Maternal, Pedia, Med-Surg, Psych, CHN, Leadership/Management, plus custom subjects (e.g., "NCM 112 Finals")
-- [ ] Optional PNLE tag (Nursing Practice I–V)
-- [ ] Built-in module reader
+- [x] Upload PDF (`pdf.js`), Word `.docx` (`mammoth`), PowerPoint `.pptx` (`JSZip`), and `.txt`
+- [x] Extract and store the text, split into sections or chunks
+- [x] Detect scanned PDFs and offer OCR (`tesseract.js`), slow but works offline
+- [x] Organize by subject with nursing presets: Fundamentals, Pharma, Maternal, Pedia, Med-Surg, Psych, CHN, Leadership/Management, plus custom subjects (e.g., "NCM 112 Finals")
+- [x] Optional PNLE tag (Nursing Practice I–V)
+- [x] Built-in module reader
 
 **Situational case mode (Gemini)**
-- [ ] Pick a module or section, then generate a patient scenario with 3–5 linked questions
-- [ ] Question styles: situational (default), multiple choice, identification, true/false
-- [ ] Rationale for every choice (why the right one is right, why the others are wrong)
-- [ ] Show the source passage from her module for each question
-- [ ] Save generated questions to a local question bank for reuse without the AI
-- [ ] "Report wrong question" button (flags it and hides it from the rotation)
-- [ ] Prompt rules: stay grounded in the module, follow nursing exam style, flag anything that disagrees with current standards
+- [x] Pick a module or section, then generate a patient scenario with 3–5 linked questions
+- [x] Question styles: situational (default), multiple choice, identification, true/false
+- [x] Rationale for every choice (why the right one is right, why the others are wrong)
+- [x] Show the source passage from her module for each question
+- [x] Save generated questions to a local question bank for reuse without the AI
+- [x] "Report wrong question" button (flags it and hides it from the rotation)
+- [x] Prompt rules: stay grounded in the module, follow nursing exam style, flag anything that disagrees with current standards
 
 ## Phase 2: Voice conversation mode
 - [ ] Speech-to-text via Web Speech API (Chrome/Edge, needs internet)

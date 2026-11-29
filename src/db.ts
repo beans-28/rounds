@@ -60,6 +60,8 @@ export interface Question {
   stem: string
   choices: Choice[]
   answer: string // correct label (or text for identification)
+  explanation?: string
+  warnings?: string[] // AI-flagged possible module errors
   sourcePassage?: string
   source: 'gemini' | 'offline-ai' | 'manual' | 'import'
   reported?: boolean

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { getSetting, setSetting } from '../db'
-import { testGeminiKey } from '../lib/gemini'
+import { DEFAULT_MODEL, testGeminiKey } from '../lib/gemini'
 import type { Theme } from '../App'
 
 export default function Settings() {
   const savedKey = useLiveQuery(() => getSetting('geminiKey', ''), [])
+  const savedModel = useLiveQuery(() => getSetting('geminiModel', ''), [])
   const theme = useLiveQuery(() => getSetting<Theme>('theme', 'system'), [], 'system')
   const [key, setKey] = useState('')
   const [show, setShow] = useState(false)
@@ -70,6 +71,21 @@ export default function Settings() {
             No credit card needed. The free tier has a daily limit, which is usually plenty for one person.
             Google may use free-tier inputs to improve its models, so don't paste personal info or real patient data.
           </p>
+        </details>
+
+        <details>
+          <summary>Advanced: AI model</summary>
+          <p className="muted small">
+            Leave blank to use <code>{DEFAULT_MODEL}</code> (Google's latest fast model). Only change this if
+            questions stop generating with a "model not found" error.
+          </p>
+          <input
+            defaultValue={savedModel ?? ''}
+            key={savedModel ?? 'loading'}
+            placeholder={DEFAULT_MODEL}
+            onBlur={(e) => setSetting('geminiModel', e.target.value.trim())}
+            spellCheck={false}
+          />
         </details>
       </section>
 

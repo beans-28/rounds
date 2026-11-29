@@ -11,6 +11,11 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
+      workbox: {
+        // Include the pdf.js worker (.mjs) so PDFs can be read offline.
+        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}'],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+      },
       manifest: {
         name: 'Rounds – Nursing Reviewer',
         short_name: 'Rounds',
